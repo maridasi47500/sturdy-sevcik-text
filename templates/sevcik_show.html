@@ -1,0 +1,53 @@
+<h1>Texte Ševčík n°{{ text.id }}</h1>
+<a href="/example/new/{{ text.id }}">poster une video</a>
+<a href="/sevcik/new">créer nouveau text</a>
+<a href="/">voir tout les texte</a>
+
+
+<h2>Détails</h2>
+<ul>
+  <li><strong>Opus :</strong> {{ text.opus_number }}</li>
+  <li><strong>Partie :</strong> {{ text.part_number }}</li>
+  <li><strong>Numéro de titre :</strong> {{ text.title_number }}</li>
+  {% if text.title %}
+    <li><strong>Titre :</strong> {{ text.title }}</li>
+  {% endif %}
+</ul>
+
+<h2>Contenu LilyPond</h2>
+<pre>{{ text.content_lilypond }}</pre>
+
+<hr>
+
+<h2>Exemples</h2>
+
+{% if text.examples %}
+  {% for ex in text.examples %}
+    <div style="border:1px solid #ccc; padding:10px; margin-bottom:15px;">
+      <h3>Exemple {{ ex.number }}</h3>
+
+      <strong>LilyPond :</strong>
+      <pre>{{ ex.content_lilypond }}</pre>
+
+      {% if ex.video_path %}
+        <p><strong>Vidéo :</strong></p>
+        <video width="400" controls>
+          <source src="/static/uploads/{{ ex.video_path.split("/")[-1] }}" type="video/mp4">
+          Votre navigateur ne supporte pas la vidéo.
+        </video>
+      {% else %}
+        <p><em>Aucune vidéo</em></p>
+      {% endif %}
+
+      <p><strong>Notations :</strong></p>
+      <ul>
+        {% for n in ex.notations %}
+          <li>{{ n.symbol }} — {{ n.meaning }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  {% endfor %}
+{% else %}
+  <p><em>Aucun exemple pour ce texte.</em></p>
+{% endif %}
+

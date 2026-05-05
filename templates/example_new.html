@@ -1,0 +1,27 @@
+<h1>Nouvel exemple pour texte {{ sevcik_text.id }}</h1>
+
+<form method="post" enctype="multipart/form-data">
+  <label>Numéro d'exemple:</label>
+  <input type="number" name="number" required>
+
+  <label>Contenu LilyPond:</label>
+  <textarea name="content_lilypond" required></textarea>
+
+  <label>Vidéo (optionnelle):</label>
+  <input type="file" name="video" accept="video/*">
+
+  <fieldset>
+    <legend>Notations</legend>
+    {% for n in notations %}
+      <label>
+        <input type="checkbox" name="notation_ids" value="{{ n.id }}">
+        {{ n.symbol }} — {{ n.meaning }}
+      </label><br>
+    {% endfor %}
+  </fieldset>
+
+  <button type="submit">Créer l'exemple</button>
+</form>
+
+<a href="/">retour à tous les texte</a>
+

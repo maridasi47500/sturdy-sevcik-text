@@ -1,0 +1,20 @@
+<h1>Liste des textes Ševčík</h1>
+<a href="/sevcik/new">créer un texte</a>
+
+{% if text %}
+  <ul>
+    {% for t in text %}
+      <li>
+        <a href="{{ url_for('show_sevcik_text', text_id=t.id) }}">
+          Opus {{ t.opus_number }},
+          Partie {{ t.part_number }},
+          Titre {{ t.title_number }}
+          {% if t.title %} — {{ t.title }}{% endif %}
+        </a>
+      </li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p>Aucun texte enregistré.</p>
+{% endif %}
+
